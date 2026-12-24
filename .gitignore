@@ -1,0 +1,10 @@
+# User-specific application data and logs
+*.cfg
+pet-state.txt
+activity.tsv
+active-model.txt
+app-error.txt
+debug.txt
+history-copy.db
+# Local launcher
+Открыть-сайт.cmd
