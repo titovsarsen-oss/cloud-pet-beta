@@ -19,3 +19,57 @@
 .app-toolbar{grid-template-columns:36px 36px minmax(42px,1fr) auto 36px}.app-analytics{flex:none;width:36px;height:36px;min-width:36px;min-height:36px;background:#e7ddd1;color:#44372e;border:0;border-radius:50%;display:grid;place-items:center}.analytics-mark{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:420px){.app-toolbar{grid-template-columns:32px 32px minmax(32px,1fr) auto 32px}.app-analytics{width:32px;height:32px;min-width:32px;min-height:32px}.analytics-mark{width:17px;height:17px}}
 .beta-tag{font-family:var(--sans);font-size:8px;line-height:1;letter-spacing:1px;font-weight:800;color:#e9b28d;border:1px solid #765642;border-radius:3px;padding:4px 5px;margin-left:5px;vertical-align:middle}
+
+/* Keep the section links available on narrow screens. */
+@media (max-width: 620px) {
+  .topbar {
+    height: auto;
+    min-height: 66px;
+    padding: 8px 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    row-gap: 5px;
+  }
+  .topbar > .brand { grid-column: 1; grid-row: 1; }
+  .topbar > .button-small { grid-column: 2; grid-row: 1; }
+  .topbar > .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    padding: 2px 0 4px;
+    font-size: 12px;
+  }
+  .topbar > .nav::-webkit-scrollbar { display: none; }
+}
+
+/* Keep the illustrated app toolbar inside very narrow preview cards. */
+@media (max-width: 280px) {
+  .app-toolbar {
+    grid-template-columns: 26px 26px minmax(0, 1fr) minmax(48px, 72px) 26px;
+    gap: 3px;
+    overflow: hidden;
+  }
+  .app-icon,
+  .app-analytics {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    min-height: 26px;
+  }
+  .app-model-name { font-size: 10px; }
+  .app-tour {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 4px 3px;
+    font-size: 7px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app-gear { font-size: 14px; }
+}
